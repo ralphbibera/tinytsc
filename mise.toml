@@ -1,0 +1,29 @@
+[tools]
+node = "24"
+python = "3.12"
+
+[tasks.check]
+description = "Format, lint, and typecheck TypeScript"
+run = "npm run check"
+
+[tasks.tla]
+description = "Model-check the signal FSM with TLA-ts"
+run = "npx tla specs/signal_fsm.tla.ts"
+
+[tasks.setup]
+description = "Create the Python venv and install dev dependencies"
+run = "uv venv .venv -q --allow-existing && uv pip install -q --python .venv/bin/python -e '.[dev]'"
+
+[tasks.test]
+description = "Run ruff format/lint, strict mypy on public runtime, and pytest"
+depends = ["setup"]
+run = [
+  ".venv/bin/ruff format --check tinytsc tests examples",
+  ".venv/bin/ruff check tinytsc tests examples",
+  ".venv/bin/mypy --follow-imports=silent tinytsc/__init__.py tinytsc/api.py tinytsc/baselines.py tinytsc/cli.py tinytsc/controllers.py tinytsc/fsm.py tinytsc/kinematic.py tinytsc/sumo_adapter.py tinytsc/types.py tinytsc/jobs.py tinytsc/job_runner.py",
+  ".venv/bin/python -m pytest -q",
+]
+
+[tasks.verify]
+description = "Full verification gate"
+depends = ["check", "tla", "test"]

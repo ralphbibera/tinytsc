@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tinytsc"
+version = "0.1.0"
+description = "44-parameter, zero-shot, communication-free traffic signal controller with TLA+ verified FSM timing"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Ralph Bibera" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+]
+
+[project.urls]
+Homepage = "https://github.com/ralphbibera/tinytsc"
+Repository = "https://github.com/ralphbibera/tinytsc"
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.11",
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+rl = [
+    "torch>=2.2",
+]
+
+[project.scripts]
+tinytsc-eval = "tinytsc.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tinytsc*"]
+
+[tool.setuptools.package-data]
+tinytsc = ["weights/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unused_configs = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501", "B905", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["E402"]
+
+[[tool.mypy.overrides]]
+module = ["cityflow", "traci"]
+ignore_missing_imports = true

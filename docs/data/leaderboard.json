@@ -1,0 +1,1730 @@
+{
+  "meta": {
+    "title": "TinyTSC Benchmark Leaderboard",
+    "generated": "2026-12-25",
+    "sim_seconds": 3600,
+    "protocols": {
+      "fast": "min_green=10s, interval=2s, yellow=5s, all native green phases",
+      "native": "min_green=30s, interval=30s, yellow=5s, first 4 green phases"
+    },
+    "disclaimer": "Safety & Non-Certification Notice: MIT-licensed research software for simulation benchmarking. Not certified for physical roadway or municipal traffic cabinet deployment (NEMA TS-2 / NTCIP / MUTCD). All controllers run under identical SignalFSM timing constraints."
+  },
+  "controllers": [
+    {
+      "key": "tinytsc",
+      "name": "TinyTSC-Kinematic",
+      "citation": "TinyTSC (2026)",
+      "venue": "Ours (TLA+ Verified SignalFSM)",
+      "url": "https://github.com/ralphbibera/tinytsc",
+      "params": 22,
+      "params_note": "22 learned floats/protocol (44 total; +1 fixed age_cap=3.0 on Fast)",
+      "latency_us": 20.1,
+      "zero_shot": true,
+      "comms_free": true,
+      "verified_fsm": true
+    },
+    {
+      "key": "adv_mp_mean",
+      "name": "Advanced-MP (Lane-Mean)",
+      "citation": "Zhang, Wu, Shen, L\u00fc, Du & Wu (2022)",
+      "venue": "ICML 2022 (Efficient Pressure + Effective Running)",
+      "url": "https://arxiv.org/abs/2112.10107",
+      "params": 0,
+      "params_note": "0 learned (ICML-2022 lane-mean efficient pressure + near running)",
+      "latency_us": 6.38,
+      "zero_shot": true,
+      "comms_free": true,
+      "verified_fsm": true
+    },
+    {
+      "key": "adv_mp",
+      "name": "Advanced-MP (Sum)",
+      "citation": "Zhang, Wu, Shen, L\u00fc, Du & Wu (2022)",
+      "venue": "ICML 2022 (Sum-Normalized Variant)",
+      "url": "https://arxiv.org/abs/2112.10107",
+      "params": 0,
+      "params_note": "0 learned (sum-normalized queue + near running)",
+      "latency_us": 0.26,
+      "zero_shot": true,
+      "comms_free": true,
+      "verified_fsm": true
+    },
+    {
+      "key": "efficient_mp",
+      "name": "Efficient-MP",
+      "citation": "Wu, Zhang, Shen, L\u00fc, Du & Wu (2021)",
+      "venue": "arXiv:2112.02336 (Efficient Pressure)",
+      "url": "https://arxiv.org/abs/2112.02336",
+      "params": 0,
+      "params_note": "0 learned (phase-level lane-mean pressure)",
+      "latency_us": 4.32,
+      "zero_shot": true,
+      "comms_free": true,
+      "verified_fsm": true
+    },
+    {
+      "key": "max_pressure",
+      "name": "MaxPressure",
+      "citation": "Varaiya (2013)",
+      "venue": "Transportation Research Part C, 36:177-195",
+      "url": "https://doi.org/10.1016/j.trc.2013.08.014",
+      "params": 0,
+      "params_note": "0 learned (classic queue difference)",
+      "latency_us": 0.24,
+      "zero_shot": true,
+      "comms_free": true,
+      "verified_fsm": true
+    },
+    {
+      "key": "sotl",
+      "name": "SOTL",
+      "citation": "Cools, Gershenson & D'Hooghe (2007)",
+      "venue": "Self-Organization (Springer) / arXiv:nlin/0610040",
+      "url": "https://arxiv.org/abs/nlin/0610040",
+      "params": 2,
+      "params_note": "2 thresholds (theta=12, mu=2; tick adaptation)",
+      "latency_us": 0.57,
+      "zero_shot": true,
+      "comms_free": true,
+      "verified_fsm": true
+    },
+    {
+      "key": "fixed30",
+      "name": "FixedTime-30s",
+      "citation": "Municipal Fixed-Cycle Baseline",
+      "venue": "Standard 30s green / 5s yellow",
+      "url": "",
+      "params": 1,
+      "params_note": "1 fixed green timer (30s)",
+      "latency_us": 0.04,
+      "zero_shot": true,
+      "comms_free": true,
+      "verified_fsm": true
+    }
+  ],
+  "published_reference": [
+    {
+      "name": "LLMLight (LightGPT-13B)",
+      "citation": "Lai, Xu, Zhang, Liu & Xiong (2025)",
+      "venue": "KDD 2025 / arXiv:2312.16044",
+      "url": "https://arxiv.org/abs/2312.16044",
+      "params": 13000000000,
+      "latency_us": 1500000,
+      "zero_shot": true,
+      "comms_free": true,
+      "note": "Published spec reference only (not re-evaluated here \u2014 uses 13B LLM inference on GPU with distinct prompt/timing protocol in Lai et al., KDD 2025)."
+    }
+  ],
+  "cityflow": {
+    "cities": [
+      {
+        "key": "hz1",
+        "label": "Hangzhou 4\u00d74 (1)",
+        "nodes": 16,
+        "source": "CityFlow / LLMTSCS"
+      },
+      {
+        "key": "hz2",
+        "label": "Hangzhou 4\u00d74 (2)",
+        "nodes": 16,
+        "source": "CityFlow / LLMTSCS"
+      },
+      {
+        "key": "jn1",
+        "label": "Jinan 3\u00d74 (1)",
+        "nodes": 12,
+        "source": "CityFlow / LLMTSCS"
+      },
+      {
+        "key": "jn2",
+        "label": "Jinan 3\u00d74 (2)",
+        "nodes": 12,
+        "source": "CityFlow / LLMTSCS"
+      },
+      {
+        "key": "jn3",
+        "label": "Jinan 3\u00d74 (3)",
+        "nodes": 12,
+        "source": "CityFlow / LLMTSCS"
+      },
+      {
+        "key": "ny2x",
+        "label": "Manhattan 196 (2\u00d7)",
+        "nodes": 196,
+        "source": "CityFlow / LLMTSCS"
+      },
+      {
+        "key": "ny3x",
+        "label": "Manhattan 196 (3\u00d7)",
+        "nodes": 196,
+        "source": "CityFlow / LLMTSCS"
+      }
+    ],
+    "results": {
+      "fast": {
+        "hz1": {
+          "tinytsc": {
+            "att": 308.0667,
+            "p95": 580.9,
+            "aql": 0.7052,
+            "spw": 0,
+            "switches": 3018,
+            "t_green": 14.0855
+          },
+          "adv_mp_mean": {
+            "att": 309.0972,
+            "p95": 594.9,
+            "aql": 0.7781,
+            "spw": 0,
+            "switches": 2861,
+            "t_green": 15.1328
+          },
+          "adv_mp": {
+            "att": 309.0972,
+            "p95": 594.9,
+            "aql": 0.7781,
+            "spw": 0,
+            "switches": 2861,
+            "t_green": 15.1328
+          },
+          "efficient_mp": {
+            "att": 325.1873,
+            "p95": 628.0,
+            "aql": 1.4083,
+            "spw": 0,
+            "switches": 3090,
+            "t_green": 13.6408
+          },
+          "max_pressure": {
+            "att": 325.0617,
+            "p95": 634.0,
+            "aql": 1.3797,
+            "spw": 0,
+            "switches": 3087,
+            "t_green": 13.6589
+          },
+          "sotl": {
+            "att": 598.1391,
+            "p95": 1762.6,
+            "aql": 16.8995,
+            "spw": 0,
+            "switches": 886,
+            "t_green": 60.0113
+          },
+          "fixed30": {
+            "att": 590.3286,
+            "p95": 1636.6,
+            "aql": 13.587,
+            "spw": 90,
+            "switches": 1632,
+            "t_green": 30.2941
+          }
+        },
+        "hz2": {
+          "tinytsc": {
+            "att": 380.5128,
+            "p95": 942.7,
+            "aql": 5.7505,
+            "spw": 869,
+            "switches": 3075,
+            "t_green": 13.7317
+          },
+          "adv_mp_mean": {
+            "att": 393.8914,
+            "p95": 996.85,
+            "aql": 6.7651,
+            "spw": 937,
+            "switches": 3086,
+            "t_green": 13.6649
+          },
+          "adv_mp": {
+            "att": 393.954,
+            "p95": 1002.7,
+            "aql": 6.7349,
+            "spw": 938,
+            "switches": 3088,
+            "t_green": 13.6528
+          },
+          "efficient_mp": {
+            "att": 413.9529,
+            "p95": 1071.0,
+            "aql": 7.5432,
+            "spw": 1009,
+            "switches": 3230,
+            "t_green": 12.8328
+          },
+          "max_pressure": {
+            "att": 415.2068,
+            "p95": 1083.0,
+            "aql": 7.749,
+            "spw": 1011,
+            "switches": 3237,
+            "t_green": 12.7943
+          },
+          "sotl": {
+            "att": 529.014,
+            "p95": 1376.85,
+            "aql": 25.6745,
+            "spw": 910,
+            "switches": 1068,
+            "t_green": 48.9326
+          },
+          "fixed30": {
+            "att": 570.1323,
+            "p95": 1644.55,
+            "aql": 19.6229,
+            "spw": 1793,
+            "switches": 1632,
+            "t_green": 30.2941
+          }
+        },
+        "jn1": {
+          "tinytsc": {
+            "att": 291.1112,
+            "p95": 590.0,
+            "aql": 7.4222,
+            "spw": 0,
+            "switches": 2696,
+            "t_green": 11.0237
+          },
+          "adv_mp_mean": {
+            "att": 294.3708,
+            "p95": 593.3,
+            "aql": 7.8792,
+            "spw": 0,
+            "switches": 2731,
+            "t_green": 10.8184
+          },
+          "adv_mp": {
+            "att": 294.3034,
+            "p95": 598.3,
+            "aql": 7.8597,
+            "spw": 0,
+            "switches": 2735,
+            "t_green": 10.7952
+          },
+          "efficient_mp": {
+            "att": 307.1741,
+            "p95": 611.0,
+            "aql": 9.3465,
+            "spw": 0,
+            "switches": 2801,
+            "t_green": 10.4231
+          },
+          "max_pressure": {
+            "att": 306.8307,
+            "p95": 607.0,
+            "aql": 9.434,
+            "spw": 0,
+            "switches": 2800,
+            "t_green": 10.4286
+          },
+          "sotl": {
+            "att": 322.9678,
+            "p95": 630.6,
+            "aql": 11.6764,
+            "spw": 0,
+            "switches": 2317,
+            "t_green": 13.6448
+          },
+          "fixed30": {
+            "att": 516.7174,
+            "p95": 1359.0,
+            "aql": 35.6528,
+            "spw": 236,
+            "switches": 1224,
+            "t_green": 30.2941
+          }
+        },
+        "jn2": {
+          "tinytsc": {
+            "att": 274.6061,
+            "p95": 531.0,
+            "aql": 3.0549,
+            "spw": 0,
+            "switches": 2696,
+            "t_green": 11.0237
+          },
+          "adv_mp_mean": {
+            "att": 275.9627,
+            "p95": 546.8,
+            "aql": 3.184,
+            "spw": 0,
+            "switches": 2723,
+            "t_green": 10.8649
+          },
+          "adv_mp": {
+            "att": 275.2733,
+            "p95": 537.8,
+            "aql": 3.1882,
+            "spw": 0,
+            "switches": 2720,
+            "t_green": 10.8824
+          },
+          "efficient_mp": {
+            "att": 284.7239,
+            "p95": 556.0,
+            "aql": 3.9076,
+            "spw": 0,
+            "switches": 2789,
+            "t_green": 10.4894
+          },
+          "max_pressure": {
+            "att": 285.162,
+            "p95": 553.0,
+            "aql": 3.9903,
+            "spw": 0,
+            "switches": 2788,
+            "t_green": 10.495
+          },
+          "sotl": {
+            "att": 310.3532,
+            "p95": 614.0,
+            "aql": 6.4847,
+            "spw": 0,
+            "switches": 2308,
+            "t_green": 13.7175
+          },
+          "fixed30": {
+            "att": 434.6483,
+            "p95": 948.8,
+            "aql": 18.9278,
+            "spw": 0,
+            "switches": 1224,
+            "t_green": 30.2941
+          }
+        },
+        "jn3": {
+          "tinytsc": {
+            "att": 269.4379,
+            "p95": 524.0,
+            "aql": 4.2465,
+            "spw": 0,
+            "switches": 2705,
+            "t_green": 10.9704
+          },
+          "adv_mp_mean": {
+            "att": 270.8643,
+            "p95": 524.35,
+            "aql": 4.3931,
+            "spw": 0,
+            "switches": 2738,
+            "t_green": 10.7779
+          },
+          "adv_mp": {
+            "att": 271.6507,
+            "p95": 528.35,
+            "aql": 4.4278,
+            "spw": 0,
+            "switches": 2747,
+            "t_green": 10.7262
+          },
+          "efficient_mp": {
+            "att": 282.7937,
+            "p95": 548.0,
+            "aql": 5.5132,
+            "spw": 0,
+            "switches": 2807,
+            "t_green": 10.3901
+          },
+          "max_pressure": {
+            "att": 281.9452,
+            "p95": 545.35,
+            "aql": 5.2861,
+            "spw": 0,
+            "switches": 2805,
+            "t_green": 10.4011
+          },
+          "sotl": {
+            "att": 302.1143,
+            "p95": 587.0,
+            "aql": 8.1306,
+            "spw": 0,
+            "switches": 2446,
+            "t_green": 12.6615
+          },
+          "fixed30": {
+            "att": 462.1913,
+            "p95": 1165.0,
+            "aql": 26.0924,
+            "spw": 104,
+            "switches": 1224,
+            "t_green": 30.2941
+          }
+        },
+        "ny2x": {
+          "tinytsc": {
+            "att": 1036.8005,
+            "p95": 2509.8,
+            "aql": 6.8925,
+            "spw": 1207,
+            "switches": 26838,
+            "t_green": 21.2911
+          },
+          "adv_mp_mean": {
+            "att": 1031.9789,
+            "p95": 2468.3,
+            "aql": 6.7045,
+            "spw": 1340,
+            "switches": 17081,
+            "t_green": 36.3091
+          },
+          "adv_mp": {
+            "att": 1033.418,
+            "p95": 2472.3,
+            "aql": 6.7555,
+            "spw": 1303,
+            "switches": 16866,
+            "t_green": 36.8356
+          },
+          "efficient_mp": {
+            "att": 1148.7669,
+            "p95": 2673.0,
+            "aql": 8.1175,
+            "spw": 1527,
+            "switches": 24228,
+            "t_green": 24.1233
+          },
+          "max_pressure": {
+            "att": 1146.2531,
+            "p95": 2645.6,
+            "aql": 8.0168,
+            "spw": 1526,
+            "switches": 24375,
+            "t_green": 23.9477
+          },
+          "sotl": {
+            "att": 1580.1279,
+            "p95": 3146.6,
+            "aql": 16.096,
+            "spw": 2544,
+            "switches": 1635,
+            "t_green": 426.5596
+          },
+          "fixed30": {
+            "att": 1459.2778,
+            "p95": 3080.0,
+            "aql": 13.1314,
+            "spw": 2374,
+            "switches": 19992,
+            "t_green": 30.2941
+          }
+        },
+        "ny3x": {
+          "tinytsc": {
+            "att": 1273.1981,
+            "p95": 2817.0,
+            "aql": 13.1183,
+            "spw": 4320,
+            "switches": 26425,
+            "t_green": 21.702
+          },
+          "adv_mp_mean": {
+            "att": 1270.3028,
+            "p95": 2819.0,
+            "aql": 12.7836,
+            "spw": 4331,
+            "switches": 16427,
+            "t_green": 37.9537
+          },
+          "adv_mp": {
+            "att": 1271.2953,
+            "p95": 2818.0,
+            "aql": 12.6807,
+            "spw": 4366,
+            "switches": 16383,
+            "t_green": 38.069
+          },
+          "efficient_mp": {
+            "att": 1375.5573,
+            "p95": 2947.0,
+            "aql": 14.5547,
+            "spw": 4822,
+            "switches": 22700,
+            "t_green": 26.0837
+          },
+          "max_pressure": {
+            "att": 1374.9192,
+            "p95": 2957.0,
+            "aql": 14.4099,
+            "spw": 4861,
+            "switches": 22753,
+            "t_green": 26.0113
+          },
+          "sotl": {
+            "att": 1621.1287,
+            "p95": 3192.0,
+            "aql": 21.672,
+            "spw": 5703,
+            "switches": 1840,
+            "t_green": 378.4783
+          },
+          "fixed30": {
+            "att": 1583.7903,
+            "p95": 3204.0,
+            "aql": 19.1823,
+            "spw": 5870,
+            "switches": 19992,
+            "t_green": 30.2941
+          }
+        }
+      },
+      "native": {
+        "hz1": {
+          "tinytsc": {
+            "att": 354.9863,
+            "p95": 737.7,
+            "aql": 3.1938,
+            "spw": 0,
+            "switches": 1624,
+            "t_green": 30.468
+          },
+          "adv_mp_mean": {
+            "att": 359.5256,
+            "p95": 765.9,
+            "aql": 3.4792,
+            "spw": 0,
+            "switches": 1383,
+            "t_green": 36.6486
+          },
+          "adv_mp": {
+            "att": 359.9216,
+            "p95": 766.8,
+            "aql": 3.4818,
+            "spw": 0,
+            "switches": 1394,
+            "t_green": 36.3199
+          },
+          "efficient_mp": {
+            "att": 364.5474,
+            "p95": 764.8,
+            "aql": 3.688,
+            "spw": 0,
+            "switches": 1494,
+            "t_green": 33.5542
+          },
+          "max_pressure": {
+            "att": 364.3688,
+            "p95": 766.8,
+            "aql": 3.6703,
+            "spw": 0,
+            "switches": 1486,
+            "t_green": 33.7618
+          },
+          "sotl": {
+            "att": 410.464,
+            "p95": 925.7,
+            "aql": 6.0766,
+            "spw": 0,
+            "switches": 990,
+            "t_green": 53.1818
+          },
+          "fixed30": {
+            "att": 580.2529,
+            "p95": 1580.1,
+            "aql": 12.9938,
+            "spw": 90,
+            "switches": 1632,
+            "t_green": 30.2941
+          }
+        },
+        "hz2": {
+          "tinytsc": {
+            "att": 425.8953,
+            "p95": 1049.0,
+            "aql": 10.8177,
+            "spw": 944,
+            "switches": 1578,
+            "t_green": 31.5019
+          },
+          "adv_mp_mean": {
+            "att": 426.5009,
+            "p95": 1045.85,
+            "aql": 11.4359,
+            "spw": 917,
+            "switches": 1357,
+            "t_green": 37.4466
+          },
+          "adv_mp": {
+            "att": 427.6371,
+            "p95": 1041.0,
+            "aql": 11.7526,
+            "spw": 911,
+            "switches": 1345,
+            "t_green": 37.8253
+          },
+          "efficient_mp": {
+            "att": 435.005,
+            "p95": 1070.0,
+            "aql": 11.5469,
+            "spw": 973,
+            "switches": 1460,
+            "t_green": 34.4521
+          },
+          "max_pressure": {
+            "att": 437.0835,
+            "p95": 1073.0,
+            "aql": 11.763,
+            "spw": 994,
+            "switches": 1464,
+            "t_green": 34.3443
+          },
+          "sotl": {
+            "att": 450.5111,
+            "p95": 1108.0,
+            "aql": 13.163,
+            "spw": 1030,
+            "switches": 1086,
+            "t_green": 48.0387
+          },
+          "fixed30": {
+            "att": 565.9399,
+            "p95": 1635.0,
+            "aql": 18.9714,
+            "spw": 1758,
+            "switches": 1632,
+            "t_green": 30.2941
+          }
+        },
+        "jn1": {
+          "tinytsc": {
+            "att": 326.7536,
+            "p95": 680.0,
+            "aql": 13.0986,
+            "spw": 0,
+            "switches": 1222,
+            "t_green": 30.3519
+          },
+          "adv_mp_mean": {
+            "att": 328.6046,
+            "p95": 682.0,
+            "aql": 13.2931,
+            "spw": 0,
+            "switches": 1178,
+            "t_green": 31.6723
+          },
+          "adv_mp": {
+            "att": 328.1661,
+            "p95": 682.0,
+            "aql": 13.2597,
+            "spw": 0,
+            "switches": 1180,
+            "t_green": 31.6102
+          },
+          "efficient_mp": {
+            "att": 332.0642,
+            "p95": 681.3,
+            "aql": 13.6604,
+            "spw": 0,
+            "switches": 1208,
+            "t_green": 30.7616
+          },
+          "max_pressure": {
+            "att": 334.3235,
+            "p95": 684.0,
+            "aql": 14.0014,
+            "spw": 0,
+            "switches": 1211,
+            "t_green": 30.673
+          },
+          "sotl": {
+            "att": 339.9998,
+            "p95": 685.0,
+            "aql": 14.8451,
+            "spw": 0,
+            "switches": 1139,
+            "t_green": 32.928
+          },
+          "fixed30": {
+            "att": 506.9956,
+            "p95": 1350.5,
+            "aql": 34.5146,
+            "spw": 221,
+            "switches": 1224,
+            "t_green": 30.2941
+          }
+        },
+        "jn2": {
+          "tinytsc": {
+            "att": 324.5168,
+            "p95": 663.0,
+            "aql": 8.2403,
+            "spw": 0,
+            "switches": 1224,
+            "t_green": 30.2941
+          },
+          "adv_mp_mean": {
+            "att": 326.079,
+            "p95": 669.0,
+            "aql": 8.4715,
+            "spw": 0,
+            "switches": 1171,
+            "t_green": 31.8915
+          },
+          "adv_mp": {
+            "att": 327.6603,
+            "p95": 681.8,
+            "aql": 8.5694,
+            "spw": 0,
+            "switches": 1178,
+            "t_green": 31.6723
+          },
+          "efficient_mp": {
+            "att": 330.0561,
+            "p95": 675.6,
+            "aql": 8.7368,
+            "spw": 0,
+            "switches": 1204,
+            "t_green": 30.8804
+          },
+          "max_pressure": {
+            "att": 328.1601,
+            "p95": 662.0,
+            "aql": 8.5451,
+            "spw": 0,
+            "switches": 1206,
+            "t_green": 30.8209
+          },
+          "sotl": {
+            "att": 335.2765,
+            "p95": 671.0,
+            "aql": 9.184,
+            "spw": 0,
+            "switches": 1157,
+            "t_green": 32.3379
+          },
+          "fixed30": {
+            "att": 422.5495,
+            "p95": 936.8,
+            "aql": 17.7215,
+            "spw": 0,
+            "switches": 1224,
+            "t_green": 30.2941
+          }
+        },
+        "jn3": {
+          "tinytsc": {
+            "att": 315.3307,
+            "p95": 655.0,
+            "aql": 10.4,
+            "spw": 0,
+            "switches": 1223,
+            "t_green": 30.323
+          },
+          "adv_mp_mean": {
+            "att": 316.9891,
+            "p95": 661.0,
+            "aql": 10.5681,
+            "spw": 0,
+            "switches": 1190,
+            "t_green": 31.3025
+          },
+          "adv_mp": {
+            "att": 317.4754,
+            "p95": 662.35,
+            "aql": 10.6736,
+            "spw": 0,
+            "switches": 1189,
+            "t_green": 31.3331
+          },
+          "efficient_mp": {
+            "att": 319.3893,
+            "p95": 654.0,
+            "aql": 10.8132,
+            "spw": 0,
+            "switches": 1210,
+            "t_green": 30.7025
+          },
+          "max_pressure": {
+            "att": 318.1678,
+            "p95": 655.0,
+            "aql": 10.6861,
+            "spw": 0,
+            "switches": 1208,
+            "t_green": 30.7616
+          },
+          "sotl": {
+            "att": 324.2109,
+            "p95": 646.0,
+            "aql": 11.3903,
+            "spw": 0,
+            "switches": 1168,
+            "t_green": 31.9863
+          },
+          "fixed30": {
+            "att": 447.0502,
+            "p95": 1131.75,
+            "aql": 24.3813,
+            "spw": 102,
+            "switches": 1224,
+            "t_green": 30.2941
+          }
+        },
+        "ny2x": {
+          "tinytsc": {
+            "att": 1125.9553,
+            "p95": 2574.0,
+            "aql": 8.2651,
+            "spw": 1238,
+            "switches": 17328,
+            "t_green": 35.7202
+          },
+          "adv_mp_mean": {
+            "att": 1131.8444,
+            "p95": 2579.0,
+            "aql": 8.4539,
+            "spw": 1132,
+            "switches": 9331,
+            "t_green": 70.6189
+          },
+          "adv_mp": {
+            "att": 1145.4162,
+            "p95": 2595.0,
+            "aql": 8.833,
+            "spw": 1192,
+            "switches": 9203,
+            "t_green": 71.6707
+          },
+          "efficient_mp": {
+            "att": 1186.6699,
+            "p95": 2699.0,
+            "aql": 9.4144,
+            "spw": 1209,
+            "switches": 11251,
+            "t_green": 57.7144
+          },
+          "max_pressure": {
+            "att": 1187.2143,
+            "p95": 2699.0,
+            "aql": 9.4125,
+            "spw": 1212,
+            "switches": 11241,
+            "t_green": 57.7702
+          },
+          "sotl": {
+            "att": 1425.99,
+            "p95": 3033.0,
+            "aql": 14.3252,
+            "spw": 1921,
+            "switches": 2198,
+            "t_green": 316.0191
+          },
+          "fixed30": {
+            "att": 1457.3748,
+            "p95": 3059.0,
+            "aql": 13.2747,
+            "spw": 2380,
+            "switches": 19992,
+            "t_green": 30.2941
+          }
+        },
+        "ny3x": {
+          "tinytsc": {
+            "att": 1348.882,
+            "p95": 2912.0,
+            "aql": 14.6195,
+            "spw": 4527,
+            "switches": 16505,
+            "t_green": 37.7507
+          },
+          "adv_mp_mean": {
+            "att": 1367.0361,
+            "p95": 2962.0,
+            "aql": 15.46,
+            "spw": 4495,
+            "switches": 8117,
+            "t_green": 81.9287
+          },
+          "adv_mp": {
+            "att": 1365.5628,
+            "p95": 2945.0,
+            "aql": 15.137,
+            "spw": 4488,
+            "switches": 8127,
+            "t_green": 81.8217
+          },
+          "efficient_mp": {
+            "att": 1413.2274,
+            "p95": 3032.0,
+            "aql": 16.1977,
+            "spw": 4789,
+            "switches": 9690,
+            "t_green": 67.8173
+          },
+          "max_pressure": {
+            "att": 1417.7019,
+            "p95": 3029.0,
+            "aql": 16.2161,
+            "spw": 4876,
+            "switches": 9655,
+            "t_green": 68.0813
+          },
+          "sotl": {
+            "att": 1564.981,
+            "p95": 3155.0,
+            "aql": 20.5079,
+            "spw": 5706,
+            "switches": 1974,
+            "t_green": 352.4468
+          },
+          "fixed30": {
+            "att": 1575.6339,
+            "p95": 3190.0,
+            "aql": 18.9506,
+            "spw": 5899,
+            "switches": 19992,
+            "t_green": 30.2941
+          }
+        }
+      }
+    }
+  },
+  "sumo": {
+    "cities": [
+      {
+        "key": "cologne1",
+        "label": "Cologne-1",
+        "nodes": 1,
+        "source": "SUMO / RESCO"
+      },
+      {
+        "key": "cologne3",
+        "label": "Cologne-3",
+        "nodes": 3,
+        "source": "SUMO / RESCO"
+      },
+      {
+        "key": "cologne8",
+        "label": "Cologne-8",
+        "nodes": 8,
+        "source": "SUMO / RESCO"
+      },
+      {
+        "key": "ingolstadt1",
+        "label": "Ingolstadt-1",
+        "nodes": 1,
+        "source": "SUMO / RESCO"
+      },
+      {
+        "key": "ingolstadt7",
+        "label": "Ingolstadt-7",
+        "nodes": 7,
+        "source": "SUMO / RESCO"
+      },
+      {
+        "key": "ingolstadt21",
+        "label": "Ingolstadt-21",
+        "nodes": 21,
+        "source": "SUMO / RESCO"
+      }
+    ],
+    "results": {
+      "fast": {
+        "cologne1": {
+          "tinytsc": {
+            "att": 47.0868,
+            "p95": 93.3,
+            "aql": 5.6833,
+            "completed": 1999,
+            "in_network": 16,
+            "switches": 202
+          },
+          "adv_mp_mean": {
+            "att": 76.6055,
+            "p95": 223.3,
+            "aql": 16.525,
+            "completed": 1996,
+            "in_network": 19,
+            "switches": 226
+          },
+          "adv_mp": {
+            "att": 47.8546,
+            "p95": 100.0,
+            "aql": 5.425,
+            "completed": 1996,
+            "in_network": 19,
+            "switches": 202
+          },
+          "efficient_mp": {
+            "att": 87.9831,
+            "p95": 204.3,
+            "aql": 21.1583,
+            "completed": 1992,
+            "in_network": 23,
+            "switches": 235
+          },
+          "max_pressure": {
+            "att": 51.9513,
+            "p95": 101.0,
+            "aql": 7.2083,
+            "completed": 1994,
+            "in_network": 20,
+            "switches": 224
+          },
+          "fixed30": {
+            "att": 116.7712,
+            "p95": 238.0,
+            "aql": 39.725,
+            "completed": 1950,
+            "in_network": 34,
+            "switches": 102
+          }
+        },
+        "cologne3": {
+          "tinytsc": {
+            "att": 62.722,
+            "p95": 130.0,
+            "aql": 2.1639,
+            "completed": 2814,
+            "in_network": 42,
+            "switches": 515
+          },
+          "adv_mp_mean": {
+            "att": 552.0954,
+            "p95": 2468.05,
+            "aql": 27.7361,
+            "completed": 1420,
+            "in_network": 520,
+            "switches": 271
+          },
+          "adv_mp": {
+            "att": 60.6029,
+            "p95": 134.0,
+            "aql": 1.3472,
+            "completed": 2818,
+            "in_network": 38,
+            "switches": 441
+          },
+          "efficient_mp": {
+            "att": 80.7511,
+            "p95": 186.25,
+            "aql": 4.3139,
+            "completed": 2812,
+            "in_network": 44,
+            "switches": 577
+          },
+          "max_pressure": {
+            "att": 126.8651,
+            "p95": 599.9,
+            "aql": 6.3639,
+            "completed": 2555,
+            "in_network": 240,
+            "switches": 467
+          },
+          "fixed30": {
+            "att": 123.6961,
+            "p95": 282.0,
+            "aql": 10.5972,
+            "completed": 2782,
+            "in_network": 71,
+            "switches": 306
+          }
+        },
+        "cologne8": {
+          "tinytsc": {
+            "att": 115.9086,
+            "p95": 254.0,
+            "aql": 2.0292,
+            "completed": 2010,
+            "in_network": 36,
+            "switches": 1116
+          },
+          "adv_mp_mean": {
+            "att": 767.7992,
+            "p95": 2853.0,
+            "aql": 33.1854,
+            "completed": 943,
+            "in_network": 586,
+            "switches": 305
+          },
+          "adv_mp": {
+            "att": 547.6373,
+            "p95": 2313.0,
+            "aql": 27.0521,
+            "completed": 1533,
+            "in_network": 364,
+            "switches": 439
+          },
+          "efficient_mp": {
+            "att": 275.6466,
+            "p95": 958.25,
+            "aql": 10.8792,
+            "completed": 1909,
+            "in_network": 137,
+            "switches": 856
+          },
+          "max_pressure": {
+            "att": 563.4035,
+            "p95": 2324.0,
+            "aql": 27.4146,
+            "completed": 1502,
+            "in_network": 384,
+            "switches": 435
+          },
+          "fixed30": {
+            "att": 174.5655,
+            "p95": 407.75,
+            "aql": 5.8854,
+            "completed": 1968,
+            "in_network": 78,
+            "switches": 816
+          }
+        },
+        "ingolstadt1": {
+          "tinytsc": {
+            "att": 51.5551,
+            "p95": 185.3,
+            "aql": 1.875,
+            "completed": 1697,
+            "in_network": 18,
+            "switches": 175
+          },
+          "adv_mp_mean": {
+            "att": 50.772,
+            "p95": 144.0,
+            "aql": 3.3,
+            "completed": 1702,
+            "in_network": 13,
+            "switches": 196
+          },
+          "adv_mp": {
+            "att": 54.3367,
+            "p95": 179.4,
+            "aql": 1.8833,
+            "completed": 1669,
+            "in_network": 24,
+            "switches": 175
+          },
+          "efficient_mp": {
+            "att": 48.2688,
+            "p95": 102.0,
+            "aql": 4.6833,
+            "completed": 1698,
+            "in_network": 17,
+            "switches": 223
+          },
+          "max_pressure": {
+            "att": 39.986,
+            "p95": 93.0,
+            "aql": 2.0583,
+            "completed": 1697,
+            "in_network": 18,
+            "switches": 166
+          },
+          "fixed30": {
+            "att": 57.6181,
+            "p95": 118.0,
+            "aql": 7.8,
+            "completed": 1701,
+            "in_network": 14,
+            "switches": 102
+          }
+        },
+        "ingolstadt7": {
+          "tinytsc": {
+            "att": 84.4764,
+            "p95": 151.0,
+            "aql": 1.069,
+            "completed": 2684,
+            "in_network": 76,
+            "switches": 1193
+          },
+          "adv_mp_mean": {
+            "att": 712.6854,
+            "p95": 2856.65,
+            "aql": 12.2095,
+            "completed": 788,
+            "in_network": 442,
+            "switches": 432
+          },
+          "adv_mp": {
+            "att": 83.1709,
+            "p95": 148.95,
+            "aql": 0.9381,
+            "completed": 2686,
+            "in_network": 76,
+            "switches": 1073
+          },
+          "efficient_mp": {
+            "att": 121.6647,
+            "p95": 354.6,
+            "aql": 3.0381,
+            "completed": 2546,
+            "in_network": 132,
+            "switches": 1090
+          },
+          "max_pressure": {
+            "att": 126.211,
+            "p95": 386.8,
+            "aql": 1.8714,
+            "completed": 2410,
+            "in_network": 239,
+            "switches": 996
+          },
+          "fixed30": {
+            "att": 121.0099,
+            "p95": 259.0,
+            "aql": 4.7881,
+            "completed": 2914,
+            "in_network": 116,
+            "switches": 714
+          }
+        },
+        "ingolstadt21": {
+          "tinytsc": {
+            "att": 248.7399,
+            "p95": 557.0,
+            "aql": 1.296,
+            "completed": 3853,
+            "in_network": 249,
+            "switches": 3527
+          },
+          "adv_mp_mean": {
+            "att": 937.3726,
+            "p95": 3104.6,
+            "aql": 8.0472,
+            "completed": 1687,
+            "in_network": 1770,
+            "switches": 1821
+          },
+          "adv_mp": {
+            "att": 400.3361,
+            "p95": 1297.8,
+            "aql": 3.3587,
+            "completed": 3255,
+            "in_network": 845,
+            "switches": 2436
+          },
+          "efficient_mp": {
+            "att": 261.5596,
+            "p95": 566.8,
+            "aql": 2.023,
+            "completed": 3827,
+            "in_network": 265,
+            "switches": 3227
+          },
+          "max_pressure": {
+            "att": 259.2834,
+            "p95": 559.95,
+            "aql": 1.5683,
+            "completed": 3782,
+            "in_network": 280,
+            "switches": 2604
+          },
+          "fixed30": {
+            "att": 347.0297,
+            "p95": 712.0,
+            "aql": 4.2853,
+            "completed": 3872,
+            "in_network": 343,
+            "switches": 2142
+          }
+        }
+      },
+      "native": {
+        "cologne1": {
+          "tinytsc": {
+            "att": 330.1461,
+            "p95": 3278.2,
+            "aql": 1.1333,
+            "completed": 996,
+            "in_network": 113,
+            "switches": 102
+          },
+          "adv_mp_mean": {
+            "att": 332.7775,
+            "p95": 3277.85,
+            "aql": 1.9833,
+            "completed": 1001,
+            "in_network": 109,
+            "switches": 52
+          },
+          "adv_mp": {
+            "att": 325.7198,
+            "p95": 3277.85,
+            "aql": 0.25,
+            "completed": 1001,
+            "in_network": 109,
+            "switches": 2
+          },
+          "efficient_mp": {
+            "att": 334.8676,
+            "p95": 3277.85,
+            "aql": 2.0333,
+            "completed": 997,
+            "in_network": 113,
+            "switches": 80
+          },
+          "max_pressure": {
+            "att": 327.518,
+            "p95": 3277.85,
+            "aql": 0.725,
+            "completed": 1001,
+            "in_network": 109,
+            "switches": 13
+          },
+          "fixed30": {
+            "att": 341.7532,
+            "p95": 3277.85,
+            "aql": 3.8,
+            "completed": 999,
+            "in_network": 111,
+            "switches": 102
+          }
+        },
+        "cologne3": {
+          "tinytsc": {
+            "att": 77.9937,
+            "p95": 171.0,
+            "aql": 4.5389,
+            "completed": 2807,
+            "in_network": 49,
+            "switches": 300
+          },
+          "adv_mp_mean": {
+            "att": 218.8817,
+            "p95": 1212.0,
+            "aql": 17.1139,
+            "completed": 2146,
+            "in_network": 390,
+            "switches": 171
+          },
+          "adv_mp": {
+            "att": 65.895,
+            "p95": 143.0,
+            "aql": 2.5194,
+            "completed": 2813,
+            "in_network": 43,
+            "switches": 225
+          },
+          "efficient_mp": {
+            "att": 474.2186,
+            "p95": 2022.0,
+            "aql": 35.425,
+            "completed": 1509,
+            "in_network": 632,
+            "switches": 142
+          },
+          "max_pressure": {
+            "att": 66.3578,
+            "p95": 144.25,
+            "aql": 2.7167,
+            "completed": 2813,
+            "in_network": 43,
+            "switches": 250
+          },
+          "fixed30": {
+            "att": 123.6961,
+            "p95": 282.0,
+            "aql": 10.5972,
+            "completed": 2782,
+            "in_network": 71,
+            "switches": 306
+          }
+        },
+        "cologne8": {
+          "tinytsc": {
+            "att": 126.3314,
+            "p95": 273.0,
+            "aql": 2.8,
+            "completed": 1994,
+            "in_network": 52,
+            "switches": 814
+          },
+          "adv_mp_mean": {
+            "att": 824.1716,
+            "p95": 2861.8,
+            "aql": 37.3667,
+            "completed": 921,
+            "in_network": 652,
+            "switches": 190
+          },
+          "adv_mp": {
+            "att": 522.7133,
+            "p95": 2178.0,
+            "aql": 27.1906,
+            "completed": 1587,
+            "in_network": 328,
+            "switches": 256
+          },
+          "efficient_mp": {
+            "att": 477.8792,
+            "p95": 1726.4,
+            "aql": 23.8375,
+            "completed": 1572,
+            "in_network": 381,
+            "switches": 370
+          },
+          "max_pressure": {
+            "att": 480.6397,
+            "p95": 2084.6,
+            "aql": 24.5833,
+            "completed": 1622,
+            "in_network": 307,
+            "switches": 262
+          },
+          "fixed30": {
+            "att": 174.5655,
+            "p95": 407.75,
+            "aql": 5.8854,
+            "completed": 1968,
+            "in_network": 78,
+            "switches": 816
+          }
+        },
+        "ingolstadt1": {
+          "tinytsc": {
+            "att": 55.2525,
+            "p95": 157.3,
+            "aql": 3.8833,
+            "completed": 1700,
+            "in_network": 15,
+            "switches": 101
+          },
+          "adv_mp_mean": {
+            "att": 58.488,
+            "p95": 150.8,
+            "aql": 5.5917,
+            "completed": 1690,
+            "in_network": 19,
+            "switches": 91
+          },
+          "adv_mp": {
+            "att": 67.7051,
+            "p95": 291.0,
+            "aql": 2.6,
+            "completed": 1681,
+            "in_network": 21,
+            "switches": 70
+          },
+          "efficient_mp": {
+            "att": 52.6251,
+            "p95": 125.0,
+            "aql": 6.7167,
+            "completed": 1701,
+            "in_network": 14,
+            "switches": 95
+          },
+          "max_pressure": {
+            "att": 47.9487,
+            "p95": 119.3,
+            "aql": 3.6583,
+            "completed": 1698,
+            "in_network": 17,
+            "switches": 81
+          },
+          "fixed30": {
+            "att": 57.6181,
+            "p95": 118.0,
+            "aql": 7.8,
+            "completed": 1701,
+            "in_network": 14,
+            "switches": 102
+          }
+        },
+        "ingolstadt7": {
+          "tinytsc": {
+            "att": 106.7451,
+            "p95": 220.0,
+            "aql": 2.7012,
+            "completed": 2719,
+            "in_network": 113,
+            "switches": 703
+          },
+          "adv_mp_mean": {
+            "att": 751.0167,
+            "p95": 3063.2,
+            "aql": 12.7143,
+            "completed": 778,
+            "in_network": 421,
+            "switches": 236
+          },
+          "adv_mp": {
+            "att": 97.3038,
+            "p95": 185.0,
+            "aql": 1.95,
+            "completed": 2656,
+            "in_network": 99,
+            "switches": 556
+          },
+          "efficient_mp": {
+            "att": 142.9251,
+            "p95": 388.0,
+            "aql": 4.6786,
+            "completed": 2592,
+            "in_network": 144,
+            "switches": 573
+          },
+          "max_pressure": {
+            "att": 109.0875,
+            "p95": 208.4,
+            "aql": 2.769,
+            "completed": 2639,
+            "in_network": 114,
+            "switches": 583
+          },
+          "fixed30": {
+            "att": 121.0099,
+            "p95": 259.0,
+            "aql": 4.7881,
+            "completed": 2914,
+            "in_network": 116,
+            "switches": 714
+          }
+        },
+        "ingolstadt21": {
+          "tinytsc": {
+            "att": 353.8143,
+            "p95": 1067.3,
+            "aql": 2.9298,
+            "completed": 3255,
+            "in_network": 720,
+            "switches": 2066
+          },
+          "adv_mp_mean": {
+            "att": 963.0701,
+            "p95": 2928.8,
+            "aql": 7.1425,
+            "completed": 1711,
+            "in_network": 1926,
+            "switches": 1026
+          },
+          "adv_mp": {
+            "att": 288.7621,
+            "p95": 697.25,
+            "aql": 2.1079,
+            "completed": 3734,
+            "in_network": 322,
+            "switches": 1418
+          },
+          "efficient_mp": {
+            "att": 430.9125,
+            "p95": 1279.25,
+            "aql": 4.4401,
+            "completed": 3391,
+            "in_network": 665,
+            "switches": 1556
+          },
+          "max_pressure": {
+            "att": 472.8108,
+            "p95": 2118.2,
+            "aql": 4.475,
+            "completed": 3228,
+            "in_network": 809,
+            "switches": 1352
+          },
+          "fixed30": {
+            "att": 347.0297,
+            "p95": 712.0,
+            "aql": 4.2853,
+            "completed": 3872,
+            "in_network": 343,
+            "switches": 2142
+          }
+        }
+      }
+    }
+  },
+  "partial": {
+    "fast": {
+      "fixed30": {
+        "single": {
+          "n_unique": 6,
+          "att_pct": -2.53,
+          "aql_pct": -5.48,
+          "local_q_pct": -81.3,
+          "nbr_q_pct": 2.6
+        },
+        "subset25": {
+          "n_unique": 9,
+          "att_pct": -7.4,
+          "aql_pct": -14.2
+        },
+        "subset50": {
+          "n_unique": 9,
+          "att_pct": -13.79,
+          "aql_pct": -26.53
+        },
+        "all": {
+          "n_unique": 3,
+          "att_pct": -40.14,
+          "aql_pct": -73.83
+        }
+      },
+      "adv_mp": {
+        "single": {
+          "n_unique": 6,
+          "att_pct": 0.08,
+          "aql_pct": 0.44,
+          "local_q_pct": 28.1,
+          "nbr_q_pct": -13.7
+        },
+        "subset25": {
+          "n_unique": 9,
+          "att_pct": 0.05,
+          "aql_pct": 0.17
+        },
+        "subset50": {
+          "n_unique": 9,
+          "att_pct": 0.3,
+          "aql_pct": -0.91
+        },
+        "all": {
+          "n_unique": 3,
+          "att_pct": -0.36,
+          "aql_pct": -4.3
+        }
+      }
+    },
+    "native": {
+      "fixed30": {
+        "single": {
+          "n_unique": 6,
+          "att_pct": -2.79,
+          "aql_pct": -6.3,
+          "local_q_pct": -72.0,
+          "nbr_q_pct": -3.5
+        },
+        "subset25": {
+          "n_unique": 9,
+          "att_pct": -4.67,
+          "aql_pct": -8.2
+        },
+        "subset50": {
+          "n_unique": 9,
+          "att_pct": -13.4,
+          "aql_pct": -22.09
+        },
+        "all": {
+          "n_unique": 3,
+          "att_pct": -32.37,
+          "aql_pct": -58.4
+        }
+      },
+      "adv_mp": {
+        "single": {
+          "n_unique": 6,
+          "att_pct": 0.01,
+          "aql_pct": -0.63,
+          "local_q_pct": 33.7,
+          "nbr_q_pct": 9.4
+        },
+        "subset25": {
+          "n_unique": 9,
+          "att_pct": -0.07,
+          "aql_pct": -0.69
+        },
+        "subset50": {
+          "n_unique": 9,
+          "att_pct": -0.46,
+          "aql_pct": -2.19
+        },
+        "all": {
+          "n_unique": 3,
+          "att_pct": -1.15,
+          "aql_pct": -5.21
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "TinyTSC: 44-Parameter Formally Verified Zero-Shot Traffic Signal Control"
+message: "If you use TinyTSC or its multi-simulator benchmark leaderboard in your research, please cite it as below."
+type: software
+authors:
+  - family-names: Bibera
+    given-names: Ralph
+repository-code: "https://github.com/ralphbibera/tinytsc"
+url: "https://github.com/ralphbibera/tinytsc"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-25"
+keywords:
+  - traffic-signal-control
+  - reinforcement-learning
+  - evolutionary-strategies
+  - cma-es
+  - max-pressure
+  - cityflow
+  - sumo
+  - formal-verification
+  - tla-plus
+  - zero-shot

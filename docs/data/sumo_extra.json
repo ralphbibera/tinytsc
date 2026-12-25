@@ -1,0 +1,200 @@
+{
+  "fast|cologne1|adv_mp_mean": {
+    "att": 76.60545905707195,
+    "completed_att": 77.1503006012024,
+    "p95_trip": 223.29999999999995,
+    "aql_per_inter": 16.525,
+    "completed": 1996.0,
+    "in_network": 19.0,
+    "switches": 226.0,
+    "n_nodes": 1.0,
+    "sim_end_s": 28800.0
+  },
+  "native|cologne3|tinytsc_v3": {
+    "att": 71.0483193277311,
+    "completed_att": 71.390625,
+    "p95_trip": 159.0,
+    "aql_per_inter": 3.5083333333333333,
+    "completed": 2816.0,
+    "in_network": 40.0,
+    "switches": 277.0,
+    "n_nodes": 3.0,
+    "sim_end_s": 28800.0
+  },
+  "native|cologne1|tinytsc_v3": {
+    "att": 327.63243243243244,
+    "completed_att": 35.967032967032964,
+    "p95_trip": 3277.8499999999995,
+    "aql_per_inter": 0.575,
+    "completed": 1001.0,
+    "in_network": 109.0,
+    "switches": 74.0,
+    "n_nodes": 1.0,
+    "sim_end_s": 28800.0
+  },
+  "native|cologne1|adv_mp_mean": {
+    "att": 332.7774774774775,
+    "completed_att": 41.60939060939061,
+    "p95_trip": 3277.8499999999995,
+    "aql_per_inter": 1.9833333333333334,
+    "completed": 1001.0,
+    "in_network": 109.0,
+    "switches": 52.0,
+    "n_nodes": 1.0,
+    "sim_end_s": 28800.0
+  },
+  "native|cologne3|adv_mp_mean": {
+    "att": 218.88170347003154,
+    "completed_att": 114.74603914259086,
+    "p95_trip": 1212.0,
+    "aql_per_inter": 17.113888888888887,
+    "completed": 2146.0,
+    "in_network": 390.0,
+    "switches": 171.0,
+    "n_nodes": 3.0,
+    "sim_end_s": 28800.0
+  },
+  "fast|ingolstadt1|adv_mp_mean": {
+    "att": 50.77201166180758,
+    "completed_att": 51.007638072855464,
+    "p95_trip": 144.0,
+    "aql_per_inter": 3.3,
+    "completed": 1702.0,
+    "in_network": 13.0,
+    "switches": 196.0,
+    "n_nodes": 1.0,
+    "sim_end_s": 61200.0
+  },
+  "native|ingolstadt1|adv_mp_mean": {
+    "att": 58.48800468110006,
+    "completed_att": 58.342603550295856,
+    "p95_trip": 150.79999999999973,
+    "aql_per_inter": 5.591666666666667,
+    "completed": 1690.0,
+    "in_network": 19.0,
+    "switches": 91.0,
+    "n_nodes": 1.0,
+    "sim_end_s": 61200.0
+  },
+  "native|cologne8|tinytsc_v3": {
+    "att": 126.56207233626589,
+    "completed_att": 126.85656970912738,
+    "p95_trip": 279.0,
+    "aql_per_inter": 2.784375,
+    "completed": 1994.0,
+    "in_network": 52.0,
+    "switches": 741.0,
+    "n_nodes": 8.0,
+    "sim_end_s": 28800.0
+  },
+  "native|ingolstadt1|tinytsc_v3": {
+    "att": 58.77445811364968,
+    "completed_att": 58.2128418549346,
+    "p95_trip": 186.79999999999927,
+    "aql_per_inter": 3.441666666666667,
+    "completed": 1682.0,
+    "in_network": 25.0,
+    "switches": 89.0,
+    "n_nodes": 1.0,
+    "sim_end_s": 61200.0
+  },
+  "native|cologne8|adv_mp_mean": {
+    "att": 824.1716465352829,
+    "completed_att": 101.86970684039088,
+    "p95_trip": 2861.7999999999997,
+    "aql_per_inter": 37.36666666666667,
+    "completed": 921.0,
+    "in_network": 652.0,
+    "switches": 190.0,
+    "n_nodes": 8.0,
+    "sim_end_s": 28800.0
+  },
+  "native|ingolstadt7|tinytsc_v3": {
+    "att": 105.64838709677419,
+    "completed_att": 104.69076751946608,
+    "p95_trip": 218.0,
+    "aql_per_inter": 2.613095238095238,
+    "completed": 2697.0,
+    "in_network": 93.0,
+    "switches": 659.0,
+    "n_nodes": 7.0,
+    "sim_end_s": 61200.0
+  },
+  "native|ingolstadt7|adv_mp_mean": {
+    "att": 751.0166805671392,
+    "completed_att": 90.3547557840617,
+    "p95_trip": 3063.2,
+    "aql_per_inter": 12.714285714285715,
+    "completed": 778.0,
+    "in_network": 421.0,
+    "switches": 236.0,
+    "n_nodes": 7.0,
+    "sim_end_s": 61200.0
+  },
+  "fast|cologne3|adv_mp_mean": {
+    "att": 552.0953608247422,
+    "completed_att": 115.81901408450705,
+    "p95_trip": 2468.05,
+    "aql_per_inter": 27.73611111111111,
+    "completed": 1420.0,
+    "in_network": 520.0,
+    "switches": 271.0,
+    "n_nodes": 3.0,
+    "sim_end_s": 28800.0
+  },
+  "fast|ingolstadt7|adv_mp_mean": {
+    "att": 712.6853658536585,
+    "completed_att": 82.72208121827411,
+    "p95_trip": 2856.6499999999996,
+    "aql_per_inter": 12.209523809523809,
+    "completed": 788.0,
+    "in_network": 442.0,
+    "switches": 432.0,
+    "n_nodes": 7.0,
+    "sim_end_s": 61200.0
+  },
+  "native|ingolstadt21|tinytsc_v3": {
+    "att": 296.52344894968246,
+    "completed_att": 305.8057441253264,
+    "p95_trip": 715.0,
+    "aql_per_inter": 2.327380952380952,
+    "completed": 3830.0,
+    "in_network": 264.0,
+    "switches": 2031.0,
+    "n_nodes": 21.0,
+    "sim_end_s": 61200.0
+  },
+  "fast|cologne8|adv_mp_mean": {
+    "att": 767.7992151733159,
+    "completed_att": 115.54506892895016,
+    "p95_trip": 2853.0,
+    "aql_per_inter": 33.18541666666667,
+    "completed": 943.0,
+    "in_network": 586.0,
+    "switches": 305.0,
+    "n_nodes": 8.0,
+    "sim_end_s": 28800.0
+  },
+  "native|ingolstadt21|adv_mp_mean": {
+    "att": 963.0701127302722,
+    "completed_att": 286.2092343658679,
+    "p95_trip": 2928.7999999999993,
+    "aql_per_inter": 7.142460317460318,
+    "completed": 1711.0,
+    "in_network": 1926.0,
+    "switches": 1026.0,
+    "n_nodes": 21.0,
+    "sim_end_s": 61200.0
+  },
+  "fast|ingolstadt21|adv_mp_mean": {
+    "att": 937.3725773792305,
+    "completed_att": 274.7237700059277,
+    "p95_trip": 3104.5999999999995,
+    "aql_per_inter": 8.047222222222222,
+    "completed": 1687.0,
+    "in_network": 1770.0,
+    "switches": 1821.0,
+    "n_nodes": 21.0,
+    "sim_end_s": 61200.0
+  }
+}
