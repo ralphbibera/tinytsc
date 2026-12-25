@@ -9,6 +9,7 @@ repository-code: "https://github.com/ralphbibera/tinytsc"
 url: "https://github.com/ralphbibera/tinytsc"
 license: MIT
 version: "0.1.0"
+doi: "10.5281/zenodo.25632372"
 date-released: "2026-12-25"
 keywords:
   - traffic-signal-control

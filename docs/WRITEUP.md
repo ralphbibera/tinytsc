@@ -6,7 +6,7 @@
 - **Eclipse SUMO / `RESCO` Germany (6 scenarios across Cologne & Ingolstadt, zero-shot cross-simulator, 3,600 s)**: **#1 overall** in Fast (`101.7 s` mean ATT vs AdvMP-Sum `199.0 s`, AdvMP-Mean `516.2 s`, Efficient-MP `146.0 s`, Fixed-30s `156.8 s`) and **#1 mean ATT** in Native (`175.0 s` vs Fixed-30s `194.3 s`, AdvMP-Sum `228.0 s`, AdvMP-Mean `524.7 s`).
 - **Incremental rollout (`HZ-1`, `JN-1`, `NY-196 2×`, 120/120 balanced no-replacement jobs)**: upgrading **1 single intersection** in a Fixed-30s city cuts its local queue by **`-81.3%`** (Fast) / **`-72.0%`** (Native) and citywide ATT by **`-2.53%`** / **`-2.79%`** (`+2.6%` Fast / `-3.5%` Native neighbor queue).
 
-Interactive multi-simulator dashboard: [ralphbibera.github.io/tinytsc](https://ralphbibera.github.io/tinytsc/) ([`docs/index.html`](index.html), backed by [`docs/data/leaderboard.json`](data/leaderboard.json)).
+Interactive multi-simulator dashboard: [ralphbibera.github.io/tinytsc](https://ralphbibera.github.io/tinytsc/) ([`docs/index.html`](index.html), backed by [`docs/data/leaderboard.json`](data/leaderboard.json)) · DOI: [10.5281/zenodo.25632372](https://doi.org/10.5281/zenodo.25632372).
 
 ---
 

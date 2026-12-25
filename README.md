@@ -1,6 +1,7 @@
 # TinyTSC
 
 [![CI](https://github.com/ralphbibera/tinytsc/actions/workflows/ci.yml/badge.svg)](https://github.com/ralphbibera/tinytsc/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25632372.svg)](https://doi.org/10.5281/zenodo.25632372)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-13%20Scenarios%20%C3%97%202%20Sims-38bdf8)](https://ralphbibera.github.io/tinytsc/)
 
@@ -156,4 +157,18 @@ tinytsc/
 ├── docs/WRITEUP.md                  # Full technical report, equations & lessons
 ├── CITATION.cff                     # Machine-readable citation metadata
 └── MODEL_CARD.md                    # Hugging Face Model Card
+```
+
+## Citation
+
+```bibtex
+@software{bibera2026tinytsc,
+  author  = {Bibera, Ralph},
+  title   = {TinyTSC: 44-Parameter Formally Verified Zero-Shot Traffic Signal Control},
+  version = {0.1.0},
+  year    = {2026},
+  doi     = {10.5281/zenodo.25632372},
+  url     = {https://github.com/ralphbibera/tinytsc},
+  license = {MIT}
+}
 ```

@@ -21,6 +21,7 @@ library_name: tinytsc
 Trained solely on procedural synthetic grids (`tinytsc/synth.py`) with box-normalized CMA-ES, it achieves **#1 mean Average Travel Time (ATT)** across all 4 evaluated multi-simulator suites (13 real-world scenarios across 5 cities, 3,600 s each) against 6 published baselines under identical `SignalFSM` timing while running in **~20 µs per decision** (`~50,000 decisions/sec` on CPU).
 
 - **GitHub Repository**: [github.com/ralphbibera/tinytsc](https://github.com/ralphbibera/tinytsc)
+- **DOI**: [10.5281/zenodo.25632372](https://doi.org/10.5281/zenodo.25632372)
 - **Interactive Leaderboard**: [ralphbibera.github.io/tinytsc](https://ralphbibera.github.io/tinytsc/)
 - **Full Technical Write-up**: [docs/WRITEUP.md](https://github.com/ralphbibera/tinytsc/blob/main/docs/WRITEUP.md)
 - **License**: [MIT](https://github.com/ralphbibera/tinytsc/blob/main/LICENSE)
@@ -109,7 +110,9 @@ scorer = load_champion("fast")  # pass a tinytsc.types.KinematicObs dict to scor
 @software{bibera2026tinytsc,
   author  = {Bibera, Ralph},
   title   = {TinyTSC: 44-Parameter Formally Verified Zero-Shot Traffic Signal Control},
+  version = {0.1.0},
   year    = {2026},
+  doi     = {10.5281/zenodo.25632372},
   url     = {https://github.com/ralphbibera/tinytsc},
   license = {MIT}
 }
